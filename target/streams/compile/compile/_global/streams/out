@@ -1,0 +1,13 @@
+[0m[[0m[31merror[0m] [0m[0mC:\Users\garca\exam-scheduling\src\main\scala\Main.scala:3:8: object RefinementStrategy is not a member of package oscar.modeling.solvers.cp.decompositions[0m
+[0m[[0m[31merror[0m] [0m[0mimport oscar.modeling.solvers.cp.decompositions.RefinementStrategy[0m
+[0m[[0m[31merror[0m] [0m[0m       ^[0m
+[0m[[0m[31merror[0m] [0m[0mC:\Users\garca\exam-scheduling\src\main\scala\Main.scala:17:34: not found: type RefinementStrategy[0m
+[0m[[0m[31merror[0m] [0m[0m  class SimpleRefinement extends RefinementStrategy[Int](branching)[0m
+[0m[[0m[31merror[0m] [0m[0m                                 ^[0m
+[0m[[0m[31merror[0m] [0m[0mC:\Users\garca\exam-scheduling\src\main\scala\Main.scala:17:58: no arguments allowed for nullary constructor Object: (): Object[0m
+[0m[[0m[31merror[0m] [0m[0m  class SimpleRefinement extends RefinementStrategy[Int](branching)[0m
+[0m[[0m[31merror[0m] [0m[0m                                                         ^[0m
+[0m[[0m[31merror[0m] [0m[0mC:\Users\garca\exam-scheduling\src\main\scala\Main.scala:27:41: value decompose is not a member of Main.SimpleRefinement[0m
+[0m[[0m[31merror[0m] [0m[0m  val subs: List[SubProblem] = strategy.decompose(model, 3)[0m
+[0m[[0m[31merror[0m] [0m[0m                                        ^[0m
+[0m[[0m[31merror[0m] [0m[0mfour errors found[0m

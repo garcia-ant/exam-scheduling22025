@@ -236,7 +236,7 @@ abstract class RefinementStrategy[SubproblemOrdering](searchInstantiator: Branch
   def decomposeWorker(baseModel: UninstantiatedModel, numberThreads: Int, count: Int, orQ: mutable.PriorityQueue[SubproblemInfo], sol: mutable.ArrayBuffer[SubproblemInfo], n: Int): (mutable.ArrayBuffer[SubproblemInfo], mutable.PriorityQueue[SubproblemInfo]) = {
     implicit val ec = new ExecutionContext {
       val threadPool = Executors.newFixedThreadPool(numberThreads)
-      def execute(runnable: Runnable) {
+      def execute(runnable: Runnable): Unit = {
         threadPool.submit(runnable)
       }
       def reportFailure(t: Throwable): Unit = {
@@ -245,7 +245,7 @@ abstract class RefinementStrategy[SubproblemOrdering](searchInstantiator: Branch
     }
     val m = ((count-orQ.size).toDouble/numberThreads.toDouble).ceil.toInt+1
     var arrAux2 = mutable.Queue[Future[(mutable.ArrayBuffer[SubproblemInfo], mutable.PriorityQueue[SubproblemInfo])]]()
-    for (_ <- 0 until numberThreads) {
+    for (_ <- 0.until(numberThreads)) {
       val yourQ = mutable.PriorityQueue[SubproblemInfo]()
       yourQ.enqueue(orQ.dequeue())
       //Initialize Thread
