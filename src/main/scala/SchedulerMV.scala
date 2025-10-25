@@ -65,7 +65,8 @@ object SchedulerMV {
 
     // Helper: greedy assign function
     def greedyAssign(groups: Seq[String], fixed: Map[String, Int], timeslots: Int, capacityPerSlot: Int): Map[String, Int] = {
-      val assignment = scala.collection.mutable.Map[String, Int]() ++= fixed
+      val assignment = scala.collection.mutable.Map[String, Int]()
+      assignment ++= fixed
       val load = Array.fill(timeslots)(0)
       // initialize loads with fixed
       for ((g, t) <- fixed) load(t) += sectionToStudents.getOrElse(g, Set()).size
@@ -79,8 +80,8 @@ object SchedulerMV {
         val best = (0 until timeslots).map { t =>
           val conflict = assignment.filter { case (og, ot) => ot == t }
             .keys
-            .map(og => sectionToStudents.getOrElse(og, Set()).intersect(sectionToStudents.getOrElse(g, Set())).size)
-            .sum
+            .map(og => sectionToStudents.getOrElse(og, scala.collection.mutable.Set.empty[String]).intersect(sectionToStudents.getOrElse(g, scala.collection.mutable.Set.empty[String])).size)
+            .foldLeft(0)((a: Int, b: Int) => a + b)
           val newLoad = load(t) + sizes
           (t, conflict, newLoad)
         }.filter(_._3 <= capacityPerSlot)
@@ -115,9 +116,11 @@ object SchedulerMV {
 
     // Choose best phase1 solution by simple quality metric: sum of conflicts (lower better)
     def quality(assign: Map[String, Int]): Int = {
-      assign.toSeq.combinations(2).map { case Seq((g1, t1), (g2, t2)) =>
-        if (t1 == t2) sectionToStudents.getOrElse(g1, Set()).intersect(sectionToStudents.getOrElse(g2, Set())).size else 0
-      }.sum
+      val pairs = assign.toSeq.combinations(2)
+      pairs.foldLeft(0) { case (acc, Seq((g1, t1), (g2, t2))) =>
+        if (t1 == t2) acc + sectionToStudents.getOrElse(g1, scala.collection.mutable.Set.empty[String]).intersect(sectionToStudents.getOrElse(g2, scala.collection.mutable.Set.empty[String])).size
+        else acc
+      }
     }
 
     val bestPhase1 = phase1Solutions.minBy { case (_, sol) => quality(sol) }
